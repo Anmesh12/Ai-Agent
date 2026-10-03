@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#080b12"
+    >
+
+    <title>Ada AI</title>
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+
+            width: 100%;
+            min-height: 100%;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #080b12;
+            color: #ffffff;
+        }
+
+
+        body {
+            min-height: 100vh;
+        }
+
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        /* =====================================================
+           APP
+        ===================================================== */
+
+        .app {
+            width: 100%;
+            max-width: 800px;
+
+            min-height: 100vh;
+
+            margin: auto;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 16px;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+            text-align: center;
+
+            padding: 12px 0 18px;
+        }
+
+
+        .logo {
+            font-size: 42px;
+            font-weight: 700;
+
+            letter-spacing: 5px;
+
+            margin: 0;
+        }
+
+
+        .subtitle {
+            margin: 5px 0 0;
+
+            color: #8b95a7;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           SETTINGS
+        ===================================================== */
+
+        .settings {
+            background: #111722;
+
+            border: 1px solid #202938;
+
+            border-radius: 18px;
+
+            padding: 16px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .setting {
+            margin-bottom: 13px;
+        }
+
+
+        .setting:last-child {
+            margin-bottom: 0;
+        }
+
+
+        .setting label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #aeb8c8;
+
+            font-size: 13px;
+        }
+
+
+        select {
+            width: 100%;
+
+            padding: 12px 13px;
+
+            border: 1px solid #2a3445;
+
+            border-radius: 11px;
+
+            background: #192130;
+
+            color: #ffffff;
+
+            outline: none;
+        }
+
+
+        select:focus {
+            border-color: #64748b;
+        }
+
+
+        /* =====================================================
+           MICROPHONE
+        ===================================================== */
+
+        .mic-area {
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            padding: 10px 0 4px;
+        }
+
+
+        #micButton {
+            width: 88px;
+            height: 88px;
+
+            border: 0;
+
+            border-radius: 50%;
+
+            background: #273244;
+
+            color: #ffffff;
+
+            font-size: 35px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s,
+                background 0.15s;
+        }
+
+
+        #micButton:hover {
+            background: #334155;
+        }
+
+
+        #micButton:active {
+            transform: scale(0.94);
+        }
+
+
+        #micButton.listening {
+            background: #7f1d1d;
+
+            animation:
+                pulse 1.2s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            0% {
+                box-shadow:
+                    0 0 0 0
+                    rgba(239, 68, 68, 0.45);
+            }
+
+            70% {
+                box-shadow:
+                    0 0 0 18px
+                    rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow:
+                    0 0 0 0
+                    rgba(239, 68, 68, 0);
+            }
+
+        }
+
+
+        #status {
+            min-height: 22px;
+
+            margin-top: 11px;
+
+            text-align: center;
+
+            color: #8b95a7;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           CHAT
+        ===================================================== */
+
+        #chat {
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 8px 2px 16px;
+
+            scroll-behavior: smooth;
+        }
+
+
+        .message {
+            margin: 10px 0;
+
+            padding: 13px 15px;
+
+            border-radius: 15px;
+
+            line-height: 1.55;
+
+            white-space: pre-wrap;
+
+            overflow-wrap: anywhere;
+        }
+
+
+        .message.user {
+            background: #182131;
+
+            border: 1px solid #253044;
+        }
+
+
+        .message.ada {
+            background: #141d32;
+
+            border: 1px solid #243252;
+        }
+
+
+        .sender {
+            margin-bottom: 5px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #aeb8c8;
+        }
+
+
+        .message-text {
+            color: #f1f5f9;
+        }
+
+
+        /* =====================================================
+           INPUT
+        ===================================================== */
+
+        .input-area {
+            display: flex;
+
+            gap: 8px;
+
+            padding-top: 8px;
+        }
+
+
+        #textInput {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 13px 14px;
+
+            border: 1px solid #2a3445;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            background: #111722;
+
+            color: #ffffff;
+        }
+
+
+        #textInput:focus {
+            border-color: #64748b;
+        }
+
+
+        #sendButton {
+            padding: 0 18px;
+
+            border: 0;
+
+            border-radius: 12px;
+
+            background: #334155;
+
+            color: #ffffff;
+
+            cursor: pointer;
+        }
+
+
+        #sendButton:hover {
+            background: #475569;
+        }
+
+
+        #sendButton:disabled {
+            opacity: 0.5;
+
+            cursor: not-allowed;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 500px) {
+
+            .app {
+                padding: 12px;
+            }
+
+
+            .logo {
+                font-size: 36px;
+            }
+
+
+            #micButton {
+                width: 82px;
+                height: 82px;
+            }
+
+
+            #sendButton {
+                padding: 0 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+
+        <h1 class="logo">
+            ADA
+        </h1>
+
+        <p class="subtitle">
+            Your AI Assistant
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         SETTINGS
+    ====================================================== -->
+
+    <section class="settings">
+
+
+        <div class="setting">
+
+            <label for="languageSelect">
+                Speech recognition language
+            </label>
+
+
+            <select id="languageSelect">
+
+                <option value="en-IN">
+                    English — India
+                </option>
+
+                <option value="hi-IN">
+                    Hindi — India
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="setting">
+
+            <label for="voiceSelect">
+                Ada voice
+            </label>
+
+
+            <select id="voiceSelect">
+
+                <option>
+                    Loading voices...
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="mic-area">
+
+            <button
+                id="micButton"
+                type="button"
+                aria-label="Start voice recognition"
+            >
+                🎙️
+            </button>
+
+
+            <div id="status">
+                Press the microphone and speak
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         CHAT
+    ====================================================== -->
+
+    <main id="chat"></main>
+
+
+    <!-- =====================================================
+         TEXT INPUT
+    ====================================================== -->
+
+    <div class="input-area">
+
+        <input
+            id="textInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Talk to Ada..."
+        >
+
+
+        <button
+            id="sendButton"
+            type="button"
+        >
+            Send
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// ============================================================
+// DOM ELEMENTS
+// ============================================================
+
+const micButton =
+    document.getElementById("micButton");
+
+const statusElement =
+    document.getElementById("status");
+
+const chatElement =
+    document.getElementById("chat");
+
+const textInput =
+    document.getElementById("textInput");
+
+const sendButton =
+    document.getElementById("sendButton");
+
+const languageSelect =
+    document.getElementById("languageSelect");
+
+const voiceSelect =
+    document.getElementById("voiceSelect");
+
+
+// ============================================================
+// STATE
+// ============================================================
+
+let recognition = null;
+
+let voices = [];
+
+let isListening = false;
+
+let isSending = false;
+
+
+// ============================================================
+// SPEECH RECOGNITION
+// ============================================================
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+
+if (SpeechRecognition) {
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.continuous = false;
+
+
+    recognition.interimResults = false;
+
+
+    recognition.maxAlternatives = 1;
+
+
+    recognition.onstart = function () {
+
+        isListening = true;
+
+
+        micButton.classList.add(
+            "listening"
+        );
+
+
+        micButton.innerText = "🔴";
+
+
+        statusElement.innerText =
+            "Listening...";
+
+    };
+
+
+    recognition.onresult =
+        function (event) {
+
+            const result =
+                event.results[0];
+
+
+            if (!result) {
+                return;
+            }
+
+
+            const message =
+                result[0].transcript.trim();
+
+
+            if (!message) {
+                return;
+            }
+
+
+            statusElement.innerText =
+                "You said: " + message;
+
+
+            sendMessage(message);
+
+        };
+
+
+    recognition.onerror =
+        function (event) {
+
+            console.error(
+                "Speech recognition:",
+                event.error
+            );
+
+
+            if (
+                event.error ===
+                "not-allowed"
+            ) {
+
+                statusElement.innerText =
+                    "Microphone permission was denied.";
+
+            }
+
+            else if (
+                event.error ===
+                "no-speech"
+            ) {
+
+                statusElement.innerText =
+                    "I didn't hear anything.";
+
+            }
+
+            else {
+
+                statusElement.innerText =
+                    "Voice error: " +
+                    event.error;
+
+            }
+
+        };
+
+
+    recognition.onend =
+        function () {
+
+            isListening = false;
+
+
+            micButton.classList.remove(
+                "listening"
+            );
+
+
+            micButton.innerText =
+                "🎙️";
+
+
+            if (!isSending) {
+
+                statusElement.innerText =
+                    "Press the microphone and speak";
+
+            }
+
+        };
+
+}
+else {
+
+    micButton.disabled = true;
+
+
+    statusElement.innerText =
+        "Voice recognition is not supported by this browser.";
+
+}
+
+
+// ============================================================
+// MICROPHONE BUTTON
+// ============================================================
+
+micButton.addEventListener(
+    "click",
+    function () {
+
+        if (!recognition) {
+
+            return;
+
+        }
+
+
+        if (isListening) {
+
+            recognition.stop();
+
+            return;
+
+        }
+
+
+        recognition.lang =
+            languageSelect.value;
+
+
+        try {
+
+            recognition.start();
+
+        }
+        catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// LOAD BROWSER VOICES
+// ============================================================
+
+function loadVoices() {
+
+    voices =
+        window.speechSynthesis.getVoices();
+
+
+    voiceSelect.innerHTML = "";
+
+
+    if (voices.length === 0) {
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+
+        option.textContent =
+            "No voices available";
+
+
+        voiceSelect.appendChild(
+            option
+        );
+
+
+        return;
+
+    }
+
+
+    voices.forEach(
+        function (voice, index) {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                index;
+
+
+            option.textContent =
+                voice.name +
+                " — " +
+                voice.lang;
+
+
+            voiceSelect.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    // Prefer Indian English if available.
+
+    let preferredIndex =
+        voices.findIndex(
+            function (voice) {
+
+                return voice.lang ===
+                    "en-IN";
+
+            }
+        );
+
+
+    // Otherwise use any English voice.
+
+    if (preferredIndex < 0) {
+
+        preferredIndex =
+            voices.findIndex(
+                function (voice) {
+
+                    return voice.lang
+                        .toLowerCase()
+                        .startsWith("en");
+
+                }
+            );
+
+    }
+
+
+    // Otherwise use first available voice.
+
+    if (preferredIndex < 0) {
+
+        preferredIndex = 0;
+
+    }
+
+
+    voiceSelect.value =
+        preferredIndex;
+
+}
+
+
+window.speechSynthesis.onvoiceschanged =
+    loadVoices;
+
+
+loadVoices();
+
+
+// ============================================================
+// TEXT TO SPEECH
+// ============================================================
+
+function speak(message) {
+
+    if (
+        !window.speechSynthesis ||
+        !message
+    ) {
+
+        return;
+
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const utterance =
+        new SpeechSynthesisUtterance(
+            message
+        );
+
+
+    const selectedIndex =
+        Number(
+            voiceSelect.value
+        );
+
+
+    const selectedVoice =
+        voices[selectedIndex];
+
+
+    if (selectedVoice) {
+
+        utterance.voice =
+            selectedVoice;
+
+
+        utterance.lang =
+            selectedVoice.lang;
+
+    }
+    else {
+
+        utterance.lang =
+            languageSelect.value;
+
+    }
+
+
+    utterance.rate = 0.95;
+
+    utterance.pitch = 1.10;
+
+    utterance.volume = 1.0;
+
+
+    utterance.onstart =
+        function () {
+
+            statusElement.innerText =
+                "🔊 Ada is speaking...";
+
+        };
+
+
+    utterance.onend =
+        function () {
+
+            if (!isSending) {
+
+                statusElement.innerText =
+                    "Press the microphone and speak";
+
+            }
+
+        };
+
+
+    utterance.onerror =
+        function (event) {
+
+            console.error(
+                "TTS error:",
+                event
+            );
+
+
+            statusElement.innerText =
+                "Voice playback error.";
+
+        };
+
+
+    window.speechSynthesis.speak(
+        utterance
+    );
+
+}
+
+
+// ============================================================
+// ADD CHAT MESSAGE
+// ============================================================
+
+function addMessage(
+    sender,
+    message,
+    type
+) {
+
+    const wrapper =
+        document.createElement(
+            "div"
+        );
+
+
+    wrapper.className =
+        "message " + type;
+
+
+    const senderElement =
+        document.createElement(
+            "div"
+        );
+
+
+    senderElement.className =
+        "sender";
+
+
+    senderElement.innerText =
+        sender;
+
+
+    const messageElement =
+        document.createElement(
+            "div"
+        );
+
+
+    messageElement.className =
+        "message-text";
+
+
+    // textContent prevents HTML injection.
+
+    messageElement.textContent =
+        message;
+
+
+    wrapper.appendChild(
+        senderElement
+    );
+
+
+    wrapper.appendChild(
+        messageElement
+    );
+
+
+    chatElement.appendChild(
+        wrapper
+    );
+
+
+    chatElement.scrollTop =
+        chatElement.scrollHeight;
+
+}
+
+
+// ============================================================
+// SEND MESSAGE TO BACKEND
+// ============================================================
+
+async function sendMessage(message) {
+
+    message =
+        String(message || "").trim();
+
+
+    if (!message || isSending) {
+
+        return;
+
+    }
+
+
+    isSending = true;
+
+
+    sendButton.disabled = true;
+
+
+    addMessage(
+        "You",
+        message,
+        "user"
+    );
+
+
+    statusElement.innerText =
+        "🧠 Ada is thinking...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/chat",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server error: " +
+                response.status
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        const reply =
+            data.reply ||
+            "I couldn't generate a response.";
+
+
+        addMessage(
+            "Ada",
+            reply,
+            "ada"
+        );
+
+
+        speak(reply);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Chat error:",
+            error
+        );
+
+
+        addMessage(
+            "Ada",
+            "Sorry, I couldn't connect to the AI server.",
+            "ada"
+        );
+
+
+        statusElement.innerText =
+            "❌ Connection error.";
+
+    }
+    finally {
+
+        isSending = false;
+
+        sendButton.disabled = false;
+
+    }
+
+}
+
+
+// ============================================================
+// SEND BUTTON
+// ============================================================
+
+sendButton.addEventListener(
+    "click",
+    function () {
+
+        sendTextMessage();
+
+    }
+);
+
+
+// ============================================================
+// TEXT INPUT
+// ============================================================
+
+function sendTextMessage() {
+
+    const message =
+        textInput.value.trim();
+
+
+    if (!message) {
+
+        return;
+
+    }
+
+
+    textInput.value = "";
+
+
+    sendMessage(message);
+
+}
+
+
+textInput.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            sendTextMessage();
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// INITIAL STATUS
+// ============================================================
+
+statusElement.innerText =
+    "Press the microphone and speak";
+
+
+</script>
+
+
+</body>
+
+  </html>
