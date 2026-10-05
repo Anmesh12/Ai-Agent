@@ -1,9 +1,7 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta
@@ -13,17 +11,48 @@
 
     <meta
         name="theme-color"
-        content="#080b12"
+        content="#120d14"
     >
 
-    <title>Ada AI</title>
-
+    <title>ADA — Japanese AI</title>
 
     <style>
 
         /* =====================================================
+           FONTS
+        ===================================================== */
+
+        @import url(
+            'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap'
+        );
+
+
+        /* =====================================================
            GLOBAL
         ===================================================== */
+
+        :root {
+            --bg: #100b11;
+            --bg-soft: #171017;
+
+            --panel: rgba(30, 20, 29, 0.72);
+            --panel-border: rgba(255, 220, 232, 0.12);
+
+            --text: #fff8fb;
+            --muted: #b9aab3;
+
+            --sakura: #f2a9bf;
+            --sakura-soft: #f7c8d7;
+
+            --gold: #d8b477;
+
+            --danger: #c9687d;
+
+            --shadow:
+                0 20px 60px
+                rgba(0, 0, 0, 0.38);
+        }
+
 
         * {
             box-sizing: border-box;
@@ -39,17 +68,20 @@
             min-height: 100%;
 
             font-family:
-                Arial,
-                Helvetica,
+                "Zen Kaku Gothic New",
+                "Noto Sans JP",
                 sans-serif;
 
-            background: #080b12;
-            color: #ffffff;
+            background: var(--bg);
+
+            color: var(--text);
         }
 
 
         body {
             min-height: 100vh;
+
+            overflow-x: hidden;
         }
 
 
@@ -66,228 +98,788 @@
 
 
         /* =====================================================
+           BACKGROUND
+        ===================================================== */
+
+        .background {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: -10;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 50% 10%,
+                    rgba(242, 169, 191, 0.10),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(216, 180, 119, 0.06),
+                    transparent 25%
+                ),
+                linear-gradient(
+                    145deg,
+                    #0d090e,
+                    #160f16 55%,
+                    #0c090d
+                );
+        }
+
+
+        .moon {
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            top: -100px;
+            right: -70px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 224, 233, 0.17),
+                    rgba(255, 224, 233, 0.04) 55%,
+                    transparent 72%
+                );
+
+            filter: blur(2px);
+        }
+
+
+        .torii {
+            position: absolute;
+
+            left: 50%;
+            bottom: -60px;
+
+            transform: translateX(-50%);
+
+            width: 330px;
+            height: 250px;
+
+            opacity: 0.055;
+        }
+
+
+        .torii::before,
+        .torii::after {
+            content: "";
+
+            position: absolute;
+
+            background: var(--sakura);
+        }
+
+
+        .torii::before {
+            width: 24px;
+            height: 250px;
+
+            left: 90px;
+
+            box-shadow:
+                126px 0 0 var(--sakura);
+        }
+
+
+        .torii::after {
+            width: 280px;
+            height: 18px;
+
+            top: 25px;
+            left: 25px;
+
+            box-shadow:
+                10px 32px 0 var(--sakura);
+        }
+
+
+        /* =====================================================
+           SAKURA PETALS
+        ===================================================== */
+
+        .petals {
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            overflow: hidden;
+        }
+
+
+        .petal {
+            position: absolute;
+
+            top: -30px;
+
+            width: 9px;
+            height: 13px;
+
+            border-radius:
+                80% 20% 80% 20%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffdbe6,
+                    #dc8ca8
+                );
+
+            opacity: 0.72;
+
+            animation:
+                fall linear infinite;
+        }
+
+
+        .petal:nth-child(1) {
+            left: 5%;
+            animation-duration: 11s;
+            animation-delay: -2s;
+        }
+
+
+        .petal:nth-child(2) {
+            left: 16%;
+            animation-duration: 14s;
+            animation-delay: -7s;
+        }
+
+
+        .petal:nth-child(3) {
+            left: 29%;
+            animation-duration: 10s;
+            animation-delay: -5s;
+        }
+
+
+        .petal:nth-child(4) {
+            left: 43%;
+            animation-duration: 15s;
+            animation-delay: -9s;
+        }
+
+
+        .petal:nth-child(5) {
+            left: 57%;
+            animation-duration: 12s;
+            animation-delay: -3s;
+        }
+
+
+        .petal:nth-child(6) {
+            left: 70%;
+            animation-duration: 16s;
+            animation-delay: -11s;
+        }
+
+
+        .petal:nth-child(7) {
+            left: 82%;
+            animation-duration: 13s;
+            animation-delay: -4s;
+        }
+
+
+        .petal:nth-child(8) {
+            left: 94%;
+            animation-duration: 11s;
+            animation-delay: -8s;
+        }
+
+
+        @keyframes fall {
+
+            0% {
+                transform:
+                    translate3d(0, -30px, 0)
+                    rotate(0deg);
+            }
+
+            50% {
+                transform:
+                    translate3d(70px, 50vh, 0)
+                    rotate(180deg);
+            }
+
+            100% {
+                transform:
+                    translate3d(-50px, 110vh, 0)
+                    rotate(360deg);
+            }
+
+        }
+
+
+        /* =====================================================
            APP
         ===================================================== */
 
         .app {
             width: 100%;
-            max-width: 800px;
+
+            max-width: 1100px;
 
             min-height: 100vh;
 
             margin: auto;
 
-            display: flex;
-            flex-direction: column;
+            padding:
+                20px
+                20px
+                30px;
 
-            padding: 16px;
+            display: flex;
+
+            flex-direction: column;
         }
 
 
         /* =====================================================
-           HEADER
+           TOP BAR
         ===================================================== */
 
-        .header {
+        .topbar {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                6px
+                2px
+                18px;
+        }
+
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .brand-symbol {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            border:
+                1px solid
+                rgba(242, 169, 191, 0.25);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(242, 169, 191, 0.18),
+                    rgba(242, 169, 191, 0.03)
+                );
+
+            color: var(--sakura-soft);
+
+            font-size: 20px;
+
+            box-shadow:
+                0 0 30px
+                rgba(242, 169, 191, 0.08);
+        }
+
+
+        .brand-name {
+            margin: 0;
+
+            font-family:
+                "Noto Sans JP",
+                sans-serif;
+
+            font-size: 18px;
+
+            letter-spacing: 3px;
+
+            font-weight: 500;
+        }
+
+
+        .brand-jp {
+            color: var(--muted);
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+        }
+
+
+        .online {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #8fc9a1;
+
+            box-shadow:
+                0 0 12px
+                rgba(143, 201, 161, 0.7);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
             text-align: center;
 
-            padding: 12px 0 18px;
+            padding:
+                22px
+                10px
+                18px;
         }
 
 
-        .logo {
-            font-size: 42px;
-            font-weight: 700;
+        .japanese-title {
+            margin: 0 0 8px;
 
-            letter-spacing: 5px;
+            font-family:
+                "Noto Sans JP",
+                sans-serif;
 
+            font-size: 13px;
+
+            letter-spacing: 9px;
+
+            color: var(--sakura-soft);
+        }
+
+
+        .hero h1 {
             margin: 0;
+
+            font-size:
+                clamp(48px, 10vw, 86px);
+
+            line-height: 0.95;
+
+            font-weight: 300;
+
+            letter-spacing: 9px;
+
+            text-shadow:
+                0 0 35px
+                rgba(242, 169, 191, 0.12);
         }
 
 
-        .subtitle {
-            margin: 5px 0 0;
+        .hero-subtitle {
+            margin: 16px auto 0;
 
-            color: #8b95a7;
+            max-width: 600px;
 
-            font-size: 14px;
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.8;
         }
 
 
         /* =====================================================
-           SETTINGS
+           MAIN PANEL
         ===================================================== */
 
-        .settings {
-            background: #111722;
+        .main-panel {
+            flex: 1;
 
-            border: 1px solid #202938;
+            display: grid;
 
-            border-radius: 18px;
+            grid-template-columns:
+                250px
+                1fr;
 
-            padding: 16px;
+            gap: 15px;
 
-            margin-bottom: 14px;
+            min-height: 520px;
         }
 
 
-        .setting {
-            margin-bottom: 13px;
+        /* =====================================================
+           SIDE PANEL
+        ===================================================== */
+
+        .side-panel {
+            background: var(--panel);
+
+            border:
+                1px solid
+                var(--panel-border);
+
+            border-radius: 24px;
+
+            padding: 18px;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow: var(--shadow);
         }
 
 
-        .setting:last-child {
-            margin-bottom: 0;
+        .side-title {
+            margin: 0 0 16px;
+
+            color: var(--muted);
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
         }
 
 
-        .setting label {
+        .setting-block {
+            margin-bottom: 18px;
+        }
+
+
+        .setting-label {
             display: block;
 
             margin-bottom: 7px;
 
-            color: #aeb8c8;
+            color: #d8cbd1;
 
-            font-size: 13px;
+            font-size: 11px;
         }
 
 
         select {
             width: 100%;
 
-            padding: 12px 13px;
+            padding: 11px;
 
-            border: 1px solid #2a3445;
+            border:
+                1px solid
+                rgba(255, 220, 232, 0.10);
 
-            border-radius: 11px;
-
-            background: #192130;
-
-            color: #ffffff;
+            border-radius: 12px;
 
             outline: none;
+
+            background:
+                rgba(10, 7, 11, 0.55);
+
+            color: var(--text);
+
+            font-size: 12px;
         }
 
 
         select:focus {
-            border-color: #64748b;
+            border-color:
+                rgba(242, 169, 191, 0.45);
+        }
+
+
+        .voice-orb {
+            width: 125px;
+            height: 125px;
+
+            margin:
+                35px auto
+                25px;
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 35% 30%,
+                    #ffdce7,
+                    #ef9eb8 24%,
+                    #9d536d 52%,
+                    #28151e 73%,
+                    #130b10 100%
+                );
+
+            box-shadow:
+                0 0 50px
+                rgba(242, 169, 191, 0.18);
+
+            position: relative;
+        }
+
+
+        .voice-orb::before {
+            content: "桜";
+
+            font-family:
+                "Noto Sans JP",
+                sans-serif;
+
+            font-size: 34px;
+
+            color: rgba(255,255,255,0.82);
+
+            text-shadow:
+                0 2px 20px
+                rgba(0,0,0,0.4);
+        }
+
+
+        .voice-orb.listening {
+            animation:
+                orbPulse 1.4s infinite;
+        }
+
+
+        @keyframes orbPulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.06);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        .mic-button {
+            width: 100%;
+
+            padding: 13px;
+
+            border:
+                1px solid
+                rgba(242, 169, 191, 0.22);
+
+            border-radius: 13px;
+
+            background:
+                rgba(242, 169, 191, 0.08);
+
+            color: var(--sakura-soft);
+
+            cursor: pointer;
+
+            transition:
+                0.2s ease;
+        }
+
+
+        .mic-button:hover {
+            background:
+                rgba(242, 169, 191, 0.14);
+        }
+
+
+        .mic-button.listening {
+            background:
+                rgba(201, 104, 125, 0.18);
+
+            border-color:
+                rgba(201, 104, 125, 0.5);
+
+            color: #ffd4df;
+        }
+
+
+        .side-status {
+            margin-top: 12px;
+
+            min-height: 36px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 10px;
+
+            line-height: 1.6;
         }
 
 
         /* =====================================================
-           MICROPHONE
+           CHAT PANEL
         ===================================================== */
 
-        .mic-area {
+        .chat-panel {
+            display: flex;
+
+            flex-direction: column;
+
+            min-width: 0;
+
+            background:
+                rgba(24, 16, 23, 0.60);
+
+            border:
+                1px solid
+                var(--panel-border);
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow: var(--shadow);
+        }
+
+
+        .chat-header {
+            padding:
+                15px
+                18px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.06);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .chat-header-title {
+            font-size: 12px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .chat-header-jp {
+            color: var(--muted);
+
+            font-family:
+                "Noto Sans JP",
+                sans-serif;
+
+            font-size: 11px;
+        }
+
+
+        #chat {
+            flex: 1;
+
+            min-height: 330px;
+
+            overflow-y: auto;
+
+            padding: 18px;
+        }
+
+
+        #chat::-webkit-scrollbar {
+            width: 5px;
+        }
+
+
+        #chat::-webkit-scrollbar-thumb {
+            background:
+                rgba(242, 169, 191, 0.20);
+
+            border-radius: 10px;
+        }
+
+
+        .welcome {
+            height: 100%;
+
+            min-height: 300px;
+
             display: flex;
 
             flex-direction: column;
 
             align-items: center;
 
-            padding: 10px 0 4px;
-        }
-
-
-        #micButton {
-            width: 88px;
-            height: 88px;
-
-            border: 0;
-
-            border-radius: 50%;
-
-            background: #273244;
-
-            color: #ffffff;
-
-            font-size: 35px;
-
-            cursor: pointer;
-
-            transition:
-                transform 0.15s,
-                background 0.15s;
-        }
-
-
-        #micButton:hover {
-            background: #334155;
-        }
-
-
-        #micButton:active {
-            transform: scale(0.94);
-        }
-
-
-        #micButton.listening {
-            background: #7f1d1d;
-
-            animation:
-                pulse 1.2s infinite;
-        }
-
-
-        @keyframes pulse {
-
-            0% {
-                box-shadow:
-                    0 0 0 0
-                    rgba(239, 68, 68, 0.45);
-            }
-
-            70% {
-                box-shadow:
-                    0 0 0 18px
-                    rgba(239, 68, 68, 0);
-            }
-
-            100% {
-                box-shadow:
-                    0 0 0 0
-                    rgba(239, 68, 68, 0);
-            }
-
-        }
-
-
-        #status {
-            min-height: 22px;
-
-            margin-top: 11px;
+            justify-content: center;
 
             text-align: center;
 
-            color: #8b95a7;
-
-            font-size: 14px;
+            color: var(--muted);
         }
 
 
-        /* =====================================================
-           CHAT
-        ===================================================== */
+        .welcome-kanji {
+            font-family:
+                "Noto Sans JP",
+                sans-serif;
 
-        #chat {
-            flex: 1;
+            font-size: 46px;
 
-            overflow-y: auto;
+            color:
+                rgba(242, 169, 191, 0.55);
 
-            padding: 8px 2px 16px;
+            margin-bottom: 10px;
+        }
 
-            scroll-behavior: smooth;
+
+        .welcome-text {
+            font-size: 12px;
+
+            line-height: 1.8;
         }
 
 
         .message {
-            margin: 10px 0;
+            max-width: 85%;
+
+            margin-bottom: 13px;
 
             padding: 13px 15px;
 
-            border-radius: 15px;
+            border-radius: 16px;
 
-            line-height: 1.55;
+            line-height: 1.65;
+
+            font-size: 13px;
 
             white-space: pre-wrap;
 
@@ -296,32 +888,46 @@
 
 
         .message.user {
-            background: #182131;
+            margin-left: auto;
 
-            border: 1px solid #253044;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(242,169,191,0.16),
+                    rgba(242,169,191,0.07)
+                );
+
+            border:
+                1px solid
+                rgba(242,169,191,0.15);
         }
 
 
         .message.ada {
-            background: #141d32;
+            margin-right: auto;
 
-            border: 1px solid #243252;
+            background:
+                rgba(255,255,255,0.035);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
         }
 
 
         .sender {
             margin-bottom: 5px;
 
-            font-size: 13px;
+            color: var(--sakura-soft);
 
-            font-weight: 700;
+            font-size: 10px;
 
-            color: #aeb8c8;
+            letter-spacing: 2px;
         }
 
 
         .message-text {
-            color: #f1f5f9;
+            color: #f8f1f4;
         }
 
 
@@ -334,7 +940,11 @@
 
             gap: 8px;
 
-            padding-top: 8px;
+            padding: 13px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.06);
         }
 
 
@@ -343,76 +953,169 @@
 
             min-width: 0;
 
-            padding: 13px 14px;
+            padding:
+                13px
+                14px;
 
-            border: 1px solid #2a3445;
+            border:
+                1px solid
+                rgba(255,255,255,0.09);
 
-            border-radius: 12px;
+            border-radius: 13px;
 
             outline: none;
 
-            background: #111722;
+            background:
+                rgba(8, 6, 9, 0.50);
 
-            color: #ffffff;
+            color: white;
+
+            font-size: 13px;
         }
 
 
         #textInput:focus {
-            border-color: #64748b;
+            border-color:
+                rgba(242,169,191,0.35);
         }
 
 
         #sendButton {
-            padding: 0 18px;
+            padding:
+                0
+                19px;
 
             border: 0;
 
-            border-radius: 12px;
+            border-radius: 13px;
 
-            background: #334155;
+            background:
+                linear-gradient(
+                    135deg,
+                    #a55d75,
+                    #7c4358
+                );
 
-            color: #ffffff;
+            color: white;
 
             cursor: pointer;
         }
 
 
-        #sendButton:hover {
-            background: #475569;
-        }
-
-
         #sendButton:disabled {
-            opacity: 0.5;
+            opacity: 0.45;
 
             cursor: not-allowed;
         }
 
 
         /* =====================================================
-           MOBILE
+           FOOTER
         ===================================================== */
 
-        @media (max-width: 500px) {
+        .footer {
+            padding-top: 14px;
+
+            text-align: center;
+
+            color: #695d65;
+
+            font-family:
+                "Noto Sans JP",
+                sans-serif;
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 750px) {
 
             .app {
-                padding: 12px;
+                padding: 13px;
             }
 
 
-            .logo {
-                font-size: 36px;
+            .main-panel {
+                grid-template-columns: 1fr;
             }
 
 
-            #micButton {
-                width: 82px;
-                height: 82px;
+            .side-panel {
+                padding: 14px;
             }
 
 
-            #sendButton {
-                padding: 0 14px;
+            .voice-orb {
+                width: 95px;
+                height: 95px;
+
+                margin:
+                    15px auto;
+            }
+
+
+            .voice-orb::before {
+                font-size: 28px;
+            }
+
+
+            .settings-mobile {
+                display: grid;
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap: 10px;
+            }
+
+
+            .setting-block {
+                margin-bottom: 8px;
+            }
+
+
+            .chat-panel {
+                min-height: 520px;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .hero {
+                padding-top: 12px;
+            }
+
+
+            .japanese-title {
+                letter-spacing: 6px;
+            }
+
+
+            .hero h1 {
+                letter-spacing: 6px;
+            }
+
+
+            .online {
+                display: none;
+            }
+
+
+            .settings-mobile {
+                grid-template-columns: 1fr;
+            }
+
+
+            .message {
+                max-width: 92%;
             }
 
         }
@@ -425,123 +1128,262 @@
 <body>
 
 
+<!-- =========================================================
+     BACKGROUND
+========================================================= -->
+
+<div class="background">
+
+    <div class="moon"></div>
+
+    <div class="torii"></div>
+
+</div>
+
+
+<!-- =========================================================
+     SAKURA PETALS
+========================================================= -->
+
+<div class="petals">
+
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+
+</div>
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+
 <div class="app">
 
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
+    <!-- HEADER -->
 
-    <header class="header">
+    <header class="topbar">
 
-        <h1 class="logo">
-            ADA
-        </h1>
+        <div class="brand">
 
-        <p class="subtitle">
-            Your AI Assistant
-        </p>
+            <div class="brand-symbol">
+                桜
+            </div>
 
-    </header>
+            <div>
 
+                <h2 class="brand-name">
+                    ADA
+                </h2>
 
-    <!-- =====================================================
-         SETTINGS
-    ====================================================== -->
+                <div class="brand-jp">
+                    人工知能
+                </div>
 
-    <section class="settings">
-
-
-        <div class="setting">
-
-            <label for="languageSelect">
-                Speech recognition language
-            </label>
-
-
-            <select id="languageSelect">
-
-                <option value="en-IN">
-                    English — India
-                </option>
-
-                <option value="hi-IN">
-                    Hindi — India
-                </option>
-
-            </select>
-
-        </div>
-
-
-        <div class="setting">
-
-            <label for="voiceSelect">
-                Ada voice
-            </label>
-
-
-            <select id="voiceSelect">
-
-                <option>
-                    Loading voices...
-                </option>
-
-            </select>
-
-        </div>
-
-
-        <div class="mic-area">
-
-            <button
-                id="micButton"
-                type="button"
-                aria-label="Start voice recognition"
-            >
-                🎙️
-            </button>
-
-
-            <div id="status">
-                Press the microphone and speak
             </div>
 
         </div>
 
 
+        <div class="online">
+
+            <span class="online-dot"></span>
+
+            SYSTEM ONLINE
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="japanese-title">
+            桜の心
+        </div>
+
+        <h1>
+            ADA
+        </h1>
+
+        <p class="hero-subtitle">
+            A quiet place to think, speak and create.
+            <br>
+            話してください — Speak with Ada.
+        </p>
+
     </section>
 
 
-    <!-- =====================================================
-         CHAT
-    ====================================================== -->
+    <!-- MAIN -->
 
-    <main id="chat"></main>
+    <section class="main-panel">
 
 
-    <!-- =====================================================
-         TEXT INPUT
-    ====================================================== -->
+        <!-- SIDE -->
 
-    <div class="input-area">
-
-        <input
-            id="textInput"
-            type="text"
-            autocomplete="off"
-            placeholder="Talk to Ada..."
-        >
+        <aside class="side-panel">
 
 
-        <button
-            id="sendButton"
-            type="button"
-        >
-            Send
-        </button>
+            <div class="side-title">
+                Voice Interface
+            </div>
 
-    </div>
+
+            <div class="setting-block">
+
+                <label
+                    class="setting-label"
+                    for="languageSelect"
+                >
+                    Recognition Language
+                </label>
+
+
+                <select id="languageSelect">
+
+                    <option value="en-IN">
+                        English — India
+                    </option>
+
+                    <option value="hi-IN">
+                        Hindi — India
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="setting-block">
+
+                <label
+                    class="setting-label"
+                    for="voiceSelect"
+                >
+                    Ada Voice
+                </label>
+
+
+                <select id="voiceSelect">
+
+                    <option>
+                        Loading voices...
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                id="voiceOrb"
+                class="voice-orb"
+            ></div>
+
+
+            <button
+                id="micButton"
+                class="mic-button"
+                type="button"
+            >
+                🎙 Start Speaking
+            </button>
+
+
+            <div
+                id="status"
+                class="side-status"
+            >
+                Press the button and speak.
+            </div>
+
+
+        </aside>
+
+
+        <!-- CHAT -->
+
+        <section class="chat-panel">
+
+
+            <div class="chat-header">
+
+                <div class="chat-header-title">
+                    CONVERSATION
+                </div>
+
+                <div class="chat-header-jp">
+                    会話
+                </div>
+
+            </div>
+
+
+            <main id="chat">
+
+                <div
+                    id="welcome"
+                    class="welcome"
+                >
+
+                    <div class="welcome-kanji">
+                        心
+                    </div>
+
+                    <div class="welcome-text">
+
+                        Welcome to Ada.
+
+                        <br>
+
+                        Press the microphone
+                        or type a message below.
+
+                    </div>
+
+                </div>
+
+            </main>
+
+
+            <div class="input-area">
+
+                <input
+                    id="textInput"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Talk to Ada..."
+                >
+
+
+                <button
+                    id="sendButton"
+                    type="button"
+                >
+                    Send
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+    </section>
+
+
+    <footer class="footer">
+        静けさ • 知性 • 創造
+    </footer>
 
 
 </div>
@@ -551,17 +1393,23 @@
 
 
 // ============================================================
-// DOM ELEMENTS
+// ELEMENTS
 // ============================================================
 
 const micButton =
     document.getElementById("micButton");
+
+const voiceOrb =
+    document.getElementById("voiceOrb");
 
 const statusElement =
     document.getElementById("status");
 
 const chatElement =
     document.getElementById("chat");
+
+const welcomeElement =
+    document.getElementById("welcome");
 
 const textInput =
     document.getElementById("textInput");
@@ -606,30 +1454,35 @@ if (SpeechRecognition) {
 
     recognition.continuous = false;
 
-
     recognition.interimResults = false;
-
 
     recognition.maxAlternatives = 1;
 
 
-    recognition.onstart = function () {
+    recognition.onstart =
+        function () {
 
-        isListening = true;
-
-
-        micButton.classList.add(
-            "listening"
-        );
+            isListening = true;
 
 
-        micButton.innerText = "🔴";
+            micButton.classList.add(
+                "listening"
+            );
 
 
-        statusElement.innerText =
-            "Listening...";
+            voiceOrb.classList.add(
+                "listening"
+            );
 
-    };
+
+            micButton.innerText =
+                "🔴 Listening...";
+
+
+            statusElement.innerText =
+                "Listening...";
+
+        };
 
 
     recognition.onresult =
@@ -645,7 +1498,9 @@ if (SpeechRecognition) {
 
 
             const message =
-                result[0].transcript.trim();
+                result[0]
+                    .transcript
+                    .trim();
 
 
             if (!message) {
@@ -666,7 +1521,7 @@ if (SpeechRecognition) {
         function (event) {
 
             console.error(
-                "Speech recognition:",
+                "Speech recognition error:",
                 event.error
             );
 
@@ -677,7 +1532,7 @@ if (SpeechRecognition) {
             ) {
 
                 statusElement.innerText =
-                    "Microphone permission was denied.";
+                    "Microphone permission denied.";
 
             }
 
@@ -687,7 +1542,7 @@ if (SpeechRecognition) {
             ) {
 
                 statusElement.innerText =
-                    "I didn't hear anything.";
+                    "No speech detected.";
 
             }
 
@@ -713,14 +1568,19 @@ if (SpeechRecognition) {
             );
 
 
+            voiceOrb.classList.remove(
+                "listening"
+            );
+
+
             micButton.innerText =
-                "🎙️";
+                "🎙 Start Speaking";
 
 
             if (!isSending) {
 
                 statusElement.innerText =
-                    "Press the microphone and speak";
+                    "Press the button and speak.";
 
             }
 
@@ -733,13 +1593,13 @@ else {
 
 
     statusElement.innerText =
-        "Voice recognition is not supported by this browser.";
+        "Voice recognition is not supported in this browser.";
 
 }
 
 
 // ============================================================
-// MICROPHONE BUTTON
+// MICROPHONE
 // ============================================================
 
 micButton.addEventListener(
@@ -747,9 +1607,7 @@ micButton.addEventListener(
     function () {
 
         if (!recognition) {
-
             return;
-
         }
 
 
@@ -782,16 +1640,18 @@ micButton.addEventListener(
 
 
 // ============================================================
-// LOAD BROWSER VOICES
+// LOAD VOICES
 // ============================================================
 
 function loadVoices() {
 
     voices =
-        window.speechSynthesis.getVoices();
+        window.speechSynthesis
+            .getVoices();
 
 
-    voiceSelect.innerHTML = "";
+    voiceSelect.innerHTML =
+        "";
 
 
     if (voices.length === 0) {
@@ -843,24 +1703,21 @@ function loadVoices() {
     );
 
 
-    // Prefer Indian English if available.
-
-    let preferredIndex =
+    let preferred =
         voices.findIndex(
             function (voice) {
 
-                return voice.lang ===
-                    "en-IN";
+                return voice.lang
+                    .toLowerCase() ===
+                    "en-in";
 
             }
         );
 
 
-    // Otherwise use any English voice.
+    if (preferred < 0) {
 
-    if (preferredIndex < 0) {
-
-        preferredIndex =
+        preferred =
             voices.findIndex(
                 function (voice) {
 
@@ -874,22 +1731,21 @@ function loadVoices() {
     }
 
 
-    // Otherwise use first available voice.
+    if (preferred < 0) {
 
-    if (preferredIndex < 0) {
-
-        preferredIndex = 0;
+        preferred = 0;
 
     }
 
 
     voiceSelect.value =
-        preferredIndex;
+        preferred;
 
 }
 
 
-window.speechSynthesis.onvoiceschanged =
+window.speechSynthesis
+    .onvoiceschanged =
     loadVoices;
 
 
@@ -921,14 +1777,14 @@ function speak(message) {
         );
 
 
-    const selectedIndex =
+    const voiceIndex =
         Number(
             voiceSelect.value
         );
 
 
     const selectedVoice =
-        voices[selectedIndex];
+        voices[voiceIndex];
 
 
     if (selectedVoice) {
@@ -949,9 +1805,9 @@ function speak(message) {
     }
 
 
-    utterance.rate = 0.95;
+    utterance.rate = 0.94;
 
-    utterance.pitch = 1.10;
+    utterance.pitch = 1.08;
 
     utterance.volume = 1.0;
 
@@ -962,16 +1818,25 @@ function speak(message) {
             statusElement.innerText =
                 "🔊 Ada is speaking...";
 
+            voiceOrb.classList.add(
+                "listening"
+            );
+
         };
 
 
     utterance.onend =
         function () {
 
+            voiceOrb.classList.remove(
+                "listening"
+            );
+
+
             if (!isSending) {
 
                 statusElement.innerText =
-                    "Press the microphone and speak";
+                    "Press the button and speak.";
 
             }
 
@@ -979,13 +1844,11 @@ function speak(message) {
 
 
     utterance.onerror =
-        function (event) {
+        function () {
 
-            console.error(
-                "TTS error:",
-                event
+            voiceOrb.classList.remove(
+                "listening"
             );
-
 
             statusElement.innerText =
                 "Voice playback error.";
@@ -993,15 +1856,14 @@ function speak(message) {
         };
 
 
-    window.speechSynthesis.speak(
-        utterance
-    );
+    window.speechSynthesis
+        .speak(utterance);
 
 }
 
 
 // ============================================================
-// ADD CHAT MESSAGE
+// ADD MESSAGE
 // ============================================================
 
 function addMessage(
@@ -1009,6 +1871,13 @@ function addMessage(
     message,
     type
 ) {
+
+    if (welcomeElement) {
+
+        welcomeElement.remove();
+
+    }
+
 
     const wrapper =
         document.createElement(
@@ -1044,8 +1913,6 @@ function addMessage(
         "message-text";
 
 
-    // textContent prevents HTML injection.
-
     messageElement.textContent =
         message;
 
@@ -1072,16 +1939,20 @@ function addMessage(
 
 
 // ============================================================
-// SEND MESSAGE TO BACKEND
+// SEND MESSAGE
 // ============================================================
 
 async function sendMessage(message) {
 
     message =
-        String(message || "").trim();
+        String(message || "")
+            .trim();
 
 
-    if (!message || isSending) {
+    if (
+        !message ||
+        isSending
+    ) {
 
         return;
 
@@ -1095,7 +1966,7 @@ async function sendMessage(message) {
 
 
     addMessage(
-        "You",
+        "YOU",
         message,
         "user"
     );
@@ -1145,7 +2016,7 @@ async function sendMessage(message) {
 
 
         addMessage(
-            "Ada",
+            "ADA",
             reply,
             "ada"
         );
@@ -1157,20 +2028,20 @@ async function sendMessage(message) {
     catch (error) {
 
         console.error(
-            "Chat error:",
+            "Ada connection error:",
             error
         );
 
 
         addMessage(
-            "Ada",
+            "ADA",
             "Sorry, I couldn't connect to the AI server.",
             "ada"
         );
 
 
         statusElement.innerText =
-            "❌ Connection error.";
+            "Connection error.";
 
     }
     finally {
@@ -1199,29 +2070,8 @@ sendButton.addEventListener(
 
 
 // ============================================================
-// TEXT INPUT
+// ENTER KEY
 // ============================================================
-
-function sendTextMessage() {
-
-    const message =
-        textInput.value.trim();
-
-
-    if (!message) {
-
-        return;
-
-    }
-
-
-    textInput.value = "";
-
-
-    sendMessage(message);
-
-}
-
 
 textInput.addEventListener(
     "keydown",
@@ -1239,17 +2089,35 @@ textInput.addEventListener(
 );
 
 
+function sendTextMessage() {
+
+    const message =
+        textInput.value.trim();
+
+
+    if (!message) {
+        return;
+    }
+
+
+    textInput.value = "";
+
+
+    sendMessage(message);
+
+}
+
+
 // ============================================================
 // INITIAL STATUS
 // ============================================================
 
 statusElement.innerText =
-    "Press the microphone and speak";
-
+    "Press the button and speak.";
 
 </script>
 
 
 </body>
 
-  </html>
+</html>
